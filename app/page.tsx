@@ -305,6 +305,7 @@ export default function Home() {
                   <a href="/contact" className="dm-btn paper-solid">EMAIL ME</a>
                   <a href="https://www.linkedin.com/in/drinkryeziu/" className="dm-btn paper-line">LINKEDIN</a>
                 </div>
+                <a href="/websites" style={{ alignSelf: "flex-start", padding: "8px 0", fontFamily: "Caveat, cursive", fontWeight: "600", fontSize: "28px", color: "#b8b2ff", transform: "rotate(-2deg)" }}>need a website? →</a>
               </div>
               </div>
             </div>

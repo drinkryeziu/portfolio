@@ -107,3 +107,68 @@ a{color:#3a30b0}a:hover{color:#1d1a17}
   .letter-msg .letter-label{font-size:17px}
   .letter-form,.letter-row input,.letter-msg textarea{font-size:16px}
 }
+
+/* ---- Websites page (/websites): packages, order form, receipt ----------- */
+.web-p{margin:0;max-width:680px;font-size:18px;line-height:30px}
+.web-h{margin:0;font-family:'Special Elite',monospace;font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1}
+.web-small{margin:0;font-size:14px;line-height:22px;color:#5a554e}
+.web-intro{padding:48px 56px 52px}
+.web-yes{right:-8px;top:-46px;display:flex;align-items:flex-end;gap:6px;font-size:30px;letter-spacing:0;white-space:nowrap;transform:rotate(-6deg)}
+.web-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:56px;align-items:stretch}
+.web-card-wrap{display:flex}
+.web-card{flex:1;margin:0;background-color:#fbf9f4;padding:34px 26px 30px;display:flex;flex-direction:column;gap:12px}
+.web-list{margin:4px 0 12px;padding:0 0 0 20px;font-size:15px;line-height:23px;display:flex;flex-direction:column;gap:6px}
+.web-list li::marker{content:"– "}
+.web-pick{left:auto;right:-6px;top:-58px;font-size:26px;white-space:nowrap;transform:rotate(4deg);z-index:3}
+.web-rrow{display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:26px;min-width:0}
+.web-rrow.sub{padding-left:18px}
+.web-rrow.strong{font-weight:700}
+.web-rlabel{flex:0 1 auto;min-width:0}
+.web-rdots{flex:1 1 24px;min-width:16px;border-bottom:2px dotted rgba(29,26,23,.55);transform:translateY(-5px)}
+.web-ramount{flex:0 0 auto;text-align:right;white-space:nowrap}
+/* order form + receipt: dot-matrix printouts */
+.web-print{margin:0;padding:44px 64px 48px;display:flex;flex-direction:column;gap:22px}
+.web-printhead{margin:0;font-family:'DotGothic16',monospace;font-size:16px;letter-spacing:3px;text-align:center}
+.web-note-2min{left:calc(100% + 14px);bottom:2px;font-size:26px;white-space:nowrap;transform:rotate(-5deg)}
+.web-field{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.web-label{padding:0;font-family:'Special Elite',monospace;font-size:19px}
+.web-label b{color:#3a30b0;font-weight:400}
+.web-field input[type=text],.web-field input[type=email],.web-field input[type=tel],.web-field input[type=number],.web-field textarea{box-sizing:border-box;width:100%;min-height:44px;border:0;border-bottom:1px solid rgba(29,26,23,.45);background:transparent;font:inherit;font-family:'Courier Prime','Courier New',monospace;font-size:18px;color:#1d1a17;padding:6px 0;outline:none;border-radius:0}
+.web-field textarea{resize:vertical;line-height:30px;border:1px solid rgba(29,26,23,.45);padding:8px 10px;background:rgba(251,249,244,.6)}
+.web-field input:focus,.web-field textarea:focus{border-color:#3a30b0;box-shadow:0 1px 0 #3a30b0}
+.web-field ::placeholder{color:#8a8278}
+.web-help{font-size:14px;color:#5a554e}
+.web-row{display:flex;flex-wrap:wrap;gap:22px 48px}
+.web-choices{display:flex;flex-direction:column;gap:2px}
+.web-choices.inline{flex-direction:row;flex-wrap:wrap;gap:2px 24px}
+.web-choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0 0;box-sizing:border-box;font-size:17px;line-height:24px;cursor:pointer}
+.web-choice input{-webkit-appearance:none;appearance:none;flex:none;box-sizing:border-box;width:22px;height:22px;margin:1px 0 0;border:2px solid #1d1a17;background:transparent;cursor:pointer;display:grid;place-content:center}
+.web-choice input[type=checkbox]{border-radius:2px}
+.web-choice input[type=checkbox]:checked{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 10.5 L8 15 L16.5 4.5' fill='none' stroke='%233a30b0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 18px no-repeat;border-color:#3a30b0}
+.web-choice input[type=radio]{border-radius:50%}
+.web-choice input[type=radio]:checked{border-color:#3a30b0;background:#3a30b0;box-shadow:inset 0 0 0 4px #fbfaf6}
+.web-choice input:hover{border-color:#3a30b0}
+.web-choice input:focus-visible{outline:3px solid #3a30b0;outline-offset:2px}
+.web-sugg{font-family:Caveat,cursive;font-weight:600;font-size:21px;color:#4a4a4a;white-space:nowrap}
+.web-receipt-wrap{max-width:720px;width:100%;margin:0 auto}
+.web-receipt{gap:0}
+.web-receipt-body{display:flex;flex-direction:column;gap:2px}
+.web-receipt-body .web-printhead{margin-bottom:18px}
+.web-why{margin:4px 0 0;padding-left:18px;font-size:15px;line-height:23px}
+.web-rhead{margin:22px 0 4px;font-size:15px;font-weight:700;letter-spacing:1px}
+.web-rule{width:100%;margin:6px 0;border:0;border-top:2px dashed rgba(29,26,23,.55)}
+.web-rule.double{margin-top:22px;border-top:4px double rgba(29,26,23,.7)}
+.web-privacy{margin:14px 0 0;padding:10px 14px;border:2px dashed rgba(29,26,23,.55);font-size:14px;line-height:22px;color:#1d1a17}
+.web-link{background:none;border:0;padding:12px 0;min-height:44px;font:inherit;font-size:16px;color:#3a30b0;text-decoration:underline;cursor:pointer}
+.web-link:hover{color:#1d1a17}
+.web-print .dm-btn,.web-card .dm-btn{min-height:48px}
+@media (max-width:900px){.web-cards{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;gap:92px}.web-pick{top:-62px;right:4px;font-size:24px}}
+@media (max-width:640px){
+  .web-intro{padding:36px 22px 40px}
+  .web-yes{position:relative;right:auto;top:auto;margin-top:10px;font-size:24px;transform:rotate(-3deg)}
+  .web-print{padding:36px 48px 40px;gap:20px}
+  .web-note-2min{position:relative;left:auto;bottom:auto;display:block;margin-top:6px;font-size:22px}
+  .web-rrow{font-size:14px;line-height:22px}
+  .web-rrow.sub,.web-why{padding-left:8px}
+  .web-print .dm-btn{font-size:14px;letter-spacing:1px;padding:0 14px;text-align:center;line-height:20px;padding-top:8px;padding-bottom:8px}
+}

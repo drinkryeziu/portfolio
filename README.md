@@ -24,6 +24,7 @@ Import the repo on [Vercel](https://vercel.com/new) and keep the defaults (frame
 | `/` | Home: intro, dev projects, graphic design, experience, skills, contact (`app/page.tsx`) |
 | `/logos`, `/posters`, `/book-covers`, `/watches` | Polaroid galleries (`app/[category]/page.tsx` + `components/GalleryPage.tsx`) |
 | `/contact` | "Write to me" letter form that emails drinkryeziu@gmail.com (`app/contact/`, `components/ContactForm.tsx`, `app/api/contact/route.ts`) |
+| `/websites` | "Simple websites. Fair prices." page for the ad and its QR code: packages, extras, an order form with an instant estimate, and "I'm interested" that emails the request and estimate to Drin (`app/websites/`, `components/WebsiteEstimator.tsx`, `lib/websites.ts`, `app/api/website-request/route.ts`) |
 | `/resume` | Résumé as an old newspaper, with a PDF download (`app/resume/`) |
 | `/work/krzresumebuilder`, `/work/krzapplyai`, `/work/lundro` | App screens with Phone / Tablet / Desktop tabs (`app/work/<app>/page.tsx` + `components/screens/`) |
 
@@ -58,6 +59,12 @@ The form posts to `/api/contact`, which sends the message with [Resend](https://
 3. Optional, once drinkryeziu.com is verified in Resend: add `CONTACT_FROM` = `Portfolio <hello@drinkryeziu.com>`.
 
 Until the key is set, the form opens the visitor's own mail app with the subject and message filled in.
+
+## Websites page (`/websites`)
+
+All prices and the estimate rules are in `lib/websites.ts`: the page, the form and the API all read them, and the server recalculates the estimate before saving. Hosting prices were checked in December 2026 (Vercel Pro $20/mo, Supabase Pro $25/mo, .com about $20/yr); review them every few months.
+
+Requests are only emailed to drinkryeziu@gmail.com (with `RESEND_API_KEY`, shared with the contact form). Nothing is stored in a database, and the estimate section tells visitors their email and phone number aren't saved in a system, so keep it that way. With `CONTACT_FROM` set (a verified sender), the visitor also gets a copy of their estimate. If the email can't be sent, the page offers to open the visitor's mail app with the estimate.
 
 ## Update the résumé
 
