@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import WebsiteEstimator from "@/components/WebsiteEstimator";
 import { CupRing, DeskLight, PaperFiber, PaperFilters, PencilArrowDownLeft } from "@/components/Paper";
-import { PACKAGES, money, type PackageId } from "@/lib/websites";
+import { PACKAGE_DISCOUNT, PACKAGES, discountLabel, money, salePrice, type PackageId } from "@/lib/websites";
 
 export const metadata: Metadata = {
   title: "Simple websites, fair prices — Drin Kryeziu",
@@ -113,7 +113,10 @@ export default function WebsitesPage() {
               Three ways to start
             </h2>
             <p className="web-small" style={{ margin: "8px 0 0" }}>
-              <i>Prices are starting points. Any extras you need show up in your estimate below.</i>
+              <i>
+                {PACKAGE_DISCOUNT > 0 && <b style={{ color: "#3a30b0" }}>Launch offer: {discountLabel()} every package. </b>}
+                Prices are starting points. Any extras you need show up in your estimate below.
+              </i>
             </p>
 
             <div className="web-cards">
@@ -129,9 +132,22 @@ export default function WebsitesPage() {
                       </span>
                     )}
                     <article className="paper web-card">
+                      {PACKAGE_DISCOUNT > 0 && (
+                        <span className="web-off" aria-hidden="true">
+                          −{Math.round(PACKAGE_DISCOUNT * 100)}%
+                        </span>
+                      )}
                       <h3 style={{ margin: 0, fontFamily: "'Special Elite', monospace", fontWeight: 400, fontSize: 30 }}>{pkg.name}</h3>
                       <p style={{ position: "relative", alignSelf: "flex-start", margin: "4px 0 0", fontSize: 18 }}>
-                        from <b style={{ fontFamily: "'Special Elite', monospace", fontWeight: 400, fontSize: 34, color: "#3a30b0" }}>{money(pkg.price)}</b>
+                        from{" "}
+                        {salePrice(c.id) < pkg.price && (
+                          <>
+                            <s className="web-was" aria-label={`was ${money(pkg.price)}`}>
+                              {money(pkg.price)}
+                            </s>{" "}
+                          </>
+                        )}
+                        <b style={{ fontFamily: "'Special Elite', monospace", fontWeight: 400, fontSize: 34, color: "#3a30b0" }}>{money(salePrice(c.id))}</b>
                         {featured && (
                           <span className="pencil" aria-hidden="true" style={{ left: -14, top: -12, right: -16, bottom: -12 }}>
                             <svg width="100%" height="100%" viewBox="0 0 200 70" preserveAspectRatio="none" style={{ width: "100%", height: "100%" }}>

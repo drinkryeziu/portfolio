@@ -11,10 +11,16 @@ export const PACKAGES: Record<PackageId, { name: string; price: number; included
   shop: { name: "Online shop", price: 1800, includedPages: 5 },
 };
 
+/** Launch markdown on the package prices (not on extras). Set to 0 to end the offer. */
+export const PACKAGE_DISCOUNT = 0.3;
+/** What the client actually pays for a package, after the markdown. */
+export const salePrice = (id: PackageId) => Math.round(PACKAGES[id].price * (1 - PACKAGE_DISCOUNT));
+export const discountLabel = () => `${Math.round(PACKAGE_DISCOUNT * 100)}% off`;
+
 /** Products added for you in the Online shop package. More than this is confirmed after a chat. */
 export const SHOP_INCLUDED_PRODUCTS = 20;
 
-export type ExtraId = "logo" | "copywriting" | "booking" | "language" | "blog" | "photos" | "email" | "rush" | "care";
+export type ExtraId = "logo" | "copywriting" | "booking" | "language" | "blog" | "ai" | "photos" | "email" | "rush" | "care";
 
 export const EXTRA_PAGE_PRICE = 100;
 
@@ -24,6 +30,7 @@ export const EXTRAS: Record<ExtraId, { label: string; price: number; monthly?: b
   booking: { label: "Online booking or appointments", price: 200 },
   language: { label: "Second language", price: 200 },
   blog: { label: "Blog or news section", price: 150 },
+  ai: { label: "AI features (e.g. a chat assistant that answers your customers)", price: 500 },
   photos: { label: "Photo editing", price: 50 },
   email: { label: "Professional email (you@yourbusiness.com) setup", price: 50 },
   rush: { label: "Rush delivery", price: 200 },
@@ -75,7 +82,7 @@ export type EstimateInput = {
   hasDomain: HasDomain;
 };
 
-export type Line = { label: string; amount: number; period: "once" | "month" | "year"; note?: string };
+export type Line = { label: string; amount: number; period: "once" | "month" | "year"; note?: string; was?: number };
 
 export type Estimate = {
   packageId: PackageId;
@@ -99,6 +106,7 @@ const SUGGEST: { id: ExtraId; re: RegExp; why: string }[] = [
   { id: "booking", re: /\b(book|booking|bookings|appointments?|reserve|reservations?|schedul\w*)\b/i, why: "want online bookings" },
   { id: "logo", re: /\b(logo|branding|brand)\b/i, why: "need a logo" },
   { id: "blog", re: /\b(blog|news|articles?)\b/i, why: "want a blog" },
+  { id: "ai", re: /\b(ai|a\.i\.|chat ?bot|chat assistant|artificial intelligence|gpt|chatgpt)\b/i, why: "want AI features" },
   { id: "language", re: /\b(two languages|bilingual|second language|english and|and english|multilingual)\b/i, why: "need a second language" },
   { id: "copywriting", re: /(don'?t have (the |any )?(text|words|content)|write the text|help with (the )?(words|text)|no text)/i, why: "want help with the text" },
   { id: "rush", re: /\b(asap|urgent|next week|quickly|as soon as possible)\b/i, why: "need it soon" },
@@ -154,7 +162,8 @@ export function estimate(input: EstimateInput): Estimate {
   const notes: string[] = [];
 
   // 5.3 build price (one time)
-  lines.push({ label: `${pkg.name} package`, amount: pkg.price, period: "once" });
+  const sale = salePrice(packageId);
+  lines.push(sale < pkg.price ? { label: `${pkg.name} package`, amount: sale, period: "once", was: pkg.price, note: discountLabel() } : { label: `${pkg.name} package`, amount: pkg.price, period: "once" });
   const extraPages = Math.max(0, pages - pkg.includedPages);
   if (extraPages > 0) lines.push({ label: `Extra pages (${extraPages})`, amount: extraPages * EXTRA_PAGE_PRICE, period: "once" });
   for (const id of EXTRA_IDS) {
@@ -244,7 +253,7 @@ export function receiptText(est: Estimate): string {
     `  Why: ${est.reason}`,
     "",
     "BUILD (one time)",
-    ...once.map((l) => dots(`  ${l.label}`, money(l.amount))),
+    ...once.map((l) => dots(`  ${l.label}${l.was ? ` (${l.note}, was ${money(l.was)})` : ""}`, money(l.amount))),
     rule,
     dots("  One-time total", money(est.buildTotal)),
     "",

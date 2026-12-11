@@ -318,7 +318,20 @@ function Receipt({ est }: { est: Estimate }) {
 
       <p className="web-rhead">BUILD (one time)</p>
       {once.map((l) => (
-        <Row key={l.label} label={l.label} value={money(l.amount)} sub />
+        <Row
+          key={l.label}
+          label={
+            l.was ? (
+              <>
+                {l.label} <s className="web-was small">{money(l.was)}</s> <span className="web-offtag">{l.note}</span>
+              </>
+            ) : (
+              l.label
+            )
+          }
+          value={money(l.amount)}
+          sub
+        />
       ))}
       <hr className="web-rule" />
       <Row label="One-time total" value={money(est.buildTotal)} strong sub />

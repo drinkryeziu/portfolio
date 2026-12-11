@@ -62,7 +62,7 @@ Until the key is set, the form opens the visitor's own mail app with the subject
 
 ## Websites page (`/websites`)
 
-All prices and the estimate rules are in `lib/websites.ts`: the page, the form and the API all read them, and the server recalculates the estimate before saving. Hosting prices were checked in December 2026 (Vercel Pro $20/mo, Supabase Pro $25/mo, .com about $20/yr); review them every few months.
+All prices and the estimate rules are in `lib/websites.ts`. The launch offer takes `PACKAGE_DISCOUNT` (30%) off the package prices only, not the extras; set it to `0` to end it: the page, the form and the API all read them, and the server recalculates the estimate before saving. Hosting prices were checked in December 2026 (Vercel Pro $20/mo, Supabase Pro $25/mo, .com about $20/yr); review them every few months.
 
 Requests are only emailed to drinkryeziu@gmail.com (with `RESEND_API_KEY`, shared with the contact form). Nothing is stored in a database, and the estimate section tells visitors their email and phone number aren't saved in a system, so keep it that way. With `CONTACT_FROM` set (a verified sender), the visitor also gets a copy of their estimate. If the email can't be sent, the page offers to open the visitor's mail app with the estimate.
 
